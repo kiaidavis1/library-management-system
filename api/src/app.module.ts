@@ -5,7 +5,7 @@ import { AppService } from './app.service';
 import { GenresModule } from './genres/genres.module';
 
 @Module({
-  imports: [GenresModule],
+  imports: [PrismaModule, GenresModule],
   controllers: [AppController],
   providers: [AppService],
 })
