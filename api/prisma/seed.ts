@@ -1,4 +1,5 @@
-import { PrismaClient } from '@prisma/client';
+import { PrismaClient, Role } from '@prisma/client';
+import * as bcrypt from 'bcrypt';
 
 const prisma = new PrismaClient();
 
@@ -58,7 +59,23 @@ async function main() {
       },
     });
   }
+  const librarianEmail =
+    process.env.SEED_LIBRARIAN_EMAIL ?? 'librarian@library.local';
+  const librarianPassword = process.env.SEED_LIBRARIAN_PASSWORD;
+  if (!librarianPassword) {
+    throw new Error('Set SEED_LIBRARIAN_PASSWORD in .env before seeding');
+  }
 
+  await prisma.user.upsert({
+    where: { email: librarianEmail },
+    update: {},
+    create: {
+      email: librarianEmail,
+      name: 'Head Librarian',
+      password: await bcrypt.hash(librarianPassword, 10),
+      role: Role.LIBRARIAN,
+    },
+  });
   console.log(`Seeded ${genres.length} genres and ${books.length} books`);
 }
 
