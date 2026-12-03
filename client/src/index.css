@@ -53,3 +53,23 @@ body {
 .error {
   color: #b42318;
 }
+.filters {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 20px;
+  flex-wrap: wrap;
+}
+
+.search-input,
+.genre-select {
+  padding: 10px 12px;
+  font-size: 16px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  background: #fff;
+}
+
+.search-input {
+  flex: 1;
+  min-width: 220px;
+}
