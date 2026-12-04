@@ -1,3 +1,5 @@
+import ProtectedRoute from './components/ProtectedRoute.jsx'
+import SpaceBookingPage from './pages/SpaceBookingPage.jsx'
 import LoginPage from './pages/LoginPage.jsx'
 import RegisterPage from './pages/RegisterPage.jsx'
 import { Routes, Route } from 'react-router-dom'
@@ -17,6 +19,14 @@ function App() {
         <Route path="/reading-list" element={<ReadingListPage />} />
         <Route path="/login" element={<LoginPage />} />
         <Route path="/register" element={<RegisterPage />} />
+        <Route
+  path="/book-space"
+  element={
+    <ProtectedRoute>
+      <SpaceBookingPage />
+    </ProtectedRoute>
+  }
+/>
       </Routes>
     </ReadingListProvider>
   )

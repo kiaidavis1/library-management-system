@@ -19,6 +19,7 @@ function Navbar() {
       </Link>
       <div className="nav-links">
         <Link to="/reading-list">Reading list ({readingList.length})</Link>
+        <Link to="/book-space">Book a space</Link>
         {token ? (
           <button type="button" className="logout-button" onClick={logout}>
             Log out
