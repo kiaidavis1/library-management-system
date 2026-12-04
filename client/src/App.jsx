@@ -12,6 +12,7 @@ function App() {
       <Routes>
         <Route path="/" element={<HomePage />} />
         <Route path="/books/:id" element={<BookDetail />} />
+        <Route path="/reading-list" element={<ReadingListPage />} />
       </Routes>
     </ReadingListProvider>
   )

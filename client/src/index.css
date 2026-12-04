@@ -150,3 +150,24 @@ body {
 .list-button:hover {
   background: #eee;
 }
+.reading-list {
+  list-style: none;
+  padding: 0;
+  margin: 16px 0 0;
+}
+
+.reading-list-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  background: #fff;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  padding: 12px 16px;
+  margin-bottom: 8px;
+}
+
+.reading-list-item .list-button {
+  margin-top: 0;
+}
