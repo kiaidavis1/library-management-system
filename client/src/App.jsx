@@ -1,3 +1,5 @@
+import LoginPage from './pages/LoginPage.jsx'
+import RegisterPage from './pages/RegisterPage.jsx'
 import { Routes, Route } from 'react-router-dom'
 import { ReadingListProvider } from './context/ReadingListContext.jsx'
 import Navbar from './components/Navbar.jsx'
@@ -13,6 +15,8 @@ function App() {
         <Route path="/" element={<HomePage />} />
         <Route path="/books/:id" element={<BookDetail />} />
         <Route path="/reading-list" element={<ReadingListPage />} />
+        <Route path="/login" element={<LoginPage />} />
+        <Route path="/register" element={<RegisterPage />} />
       </Routes>
     </ReadingListProvider>
   )

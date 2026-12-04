@@ -184,3 +184,10 @@ body {
   border: 1px solid #ccc;
   border-radius: 6px;
 }
+.logout-button {
+  border: none;
+  background: none;
+  padding: 0;
+  font-size: 16px;
+  cursor: pointer;
+}
