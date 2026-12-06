@@ -21,6 +21,7 @@ model User {
   createdAt      DateTime        @default(now())
   borrowRequests BorrowRequest[]
   bookings       Booking[]
+  circleMemberships CircleMember[]
 }
 
 model Genre {
@@ -78,13 +79,27 @@ model Space {
 }
 
 model Booking {
-  id        Int           @id @default(autoincrement())
+  id         Int            @id @default(autoincrement())
+  userId     Int
+  user       User           @relation(fields: [userId], references: [id])
+  spaceId    Int
+  space      Space          @relation(fields: [spaceId], references: [id])
+  date       String
+  startTime  String
+  endTime    String
+  status     BookingStatus  @default(CONFIRMED)
+  isOpen     Boolean        @default(false)
+  topic      String?
+  maxMembers Int?
+  members    CircleMember[]
+}
+model CircleMember {
+  id        Int      @id @default(autoincrement())
+  bookingId Int
+  booking   Booking  @relation(fields: [bookingId], references: [id], onDelete: Cascade)
   userId    Int
-  user      User          @relation(fields: [userId], references: [id])
-  spaceId   Int
-  space     Space         @relation(fields: [spaceId], references: [id])
-  date      String
-  startTime String
-  endTime   String
-  status    BookingStatus @default(CONFIRMED)
+  user      User     @relation(fields: [userId], references: [id])
+  joinedAt  DateTime @default(now())
+
+  @@unique([bookingId, userId])
 }
