@@ -8,6 +8,7 @@ import { AppService } from './app.service';
 import { GenresModule } from './genres/genres.module';
 import { BooksModule } from './books/books.module';
 import { AuthModule } from './auth/auth.module';
+import { StudyCirclesModule } from './study-circles/study-circles.module';
 
 @Module({
   imports: [
@@ -18,6 +19,7 @@ import { AuthModule } from './auth/auth.module';
   AuthModule,
   BorrowRequestsModule,
   BookingsModule,
+  StudyCirclesModule
 ],
   controllers: [AppController],
   providers: [AppService],
