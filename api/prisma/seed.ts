@@ -76,6 +76,19 @@ async function main() {
       role: Role.LIBRARIAN,
     },
   });
+   const spaces = [
+    { name: 'Room A', capacity: 4 },
+    { name: 'Room B', capacity: 6 },
+    { name: 'Quiet Pod', capacity: 1 },
+  ];
+  for (const space of spaces) {
+    await prisma.space.upsert({
+      where: { name: space.name },
+      update: {},
+      create: space,
+    });
+  }
+
   console.log(`Seeded ${genres.length} genres and ${books.length} books`);
 }
 
