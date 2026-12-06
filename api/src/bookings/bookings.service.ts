@@ -16,8 +16,7 @@ export class BookingsService {
     return this.prisma.space.findMany({ orderBy: { id: 'asc' } });
   }
 
-  async create(userId: number, dto: CreateBookingDto) {
-    // "09:00" and "10:00" compare correctly as text, so this works.
+    async create(userId: number, dto: CreateBookingDto) {
     if (dto.endTime <= dto.startTime) {
       throw new BadRequestException('End time must be after the start time');
     }
@@ -27,20 +26,31 @@ export class BookingsService {
     });
     if (!space) throw new NotFoundException(`Space ${dto.spaceId} not found`);
 
-    // THE CONFLICT CHECK. Two bookings overlap when the existing one
-    // starts BEFORE the new one ends AND ends AFTER the new one starts.
-    // Back-to-back bookings (ends 10:00, next starts 10:00) don't overlap.
+    // Study circle rules, enforced on the server.
+    if (dto.isOpen) {
+      if (!dto.topic?.trim()) {
+        throw new BadRequestException('A study circle needs a topic');
+      }
+      if (!dto.maxMembers) {
+        throw new BadRequestException('A study circle needs a group size');
+      }
+      if (dto.maxMembers > space.capacity) {
+        throw new BadRequestException(
+          `${space.name} seats only ${space.capacity}, so the group size cannot be larger`,
+        );
+      }
+    }
+
     const conflict = await this.prisma.booking.findFirst({
       where: {
         spaceId: dto.spaceId,
         date: dto.date,
-        status: 'CONFIRMED', // cancelled bookings free the room up
+        status: 'CONFIRMED',
         startTime: { lt: dto.endTime },
         endTime: { gt: dto.startTime },
       },
     });
     if (conflict) {
-      // 409 = the request is fine, but it clashes with existing data.
       throw new ConflictException('This space is already booked for that time');
     }
 
@@ -51,6 +61,13 @@ export class BookingsService {
         date: dto.date,
         startTime: dto.startTime,
         endTime: dto.endTime,
+        // For an open circle, also save the host as the first member.
+        ...(dto.isOpen && {
+          isOpen: true,
+          topic: dto.topic!.trim(),
+          maxMembers: dto.maxMembers,
+          members: { create: { userId } },
+        }),
       },
       include: { space: true },
     });

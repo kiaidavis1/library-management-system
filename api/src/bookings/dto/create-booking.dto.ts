@@ -1,4 +1,12 @@
-import { IsInt, Matches, Min } from 'class-validator';
+import {
+  IsBoolean,
+  IsInt,
+  IsOptional,
+  IsString,
+  Matches,
+  MaxLength,
+  Min,
+} from 'class-validator';
 
 export class CreateBookingDto {
   @IsInt()
@@ -13,4 +21,19 @@ export class CreateBookingDto {
 
   @Matches(/^([01]\d|2[0-3]):[0-5]\d$/, { message: 'endTime must be HH:mm' })
   endTime: string;
+
+  // Study circle options (all optional)
+  @IsOptional()
+  @IsBoolean()
+  isOpen?: boolean;
+
+  @IsOptional()
+  @IsString()
+  @MaxLength(80)
+  topic?: string;
+
+  @IsOptional()
+  @IsInt()
+  @Min(2)
+  maxMembers?: number;
 }
