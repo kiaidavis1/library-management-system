@@ -8,6 +8,7 @@ import Navbar from './components/Navbar.jsx'
 import HomePage from './pages/HomePage.jsx'
 import BookDetail from './pages/BookDetail.jsx'
 import ReadingListPage from './pages/ReadingListPage.jsx'
+import StudyCirclesPage from './pages/StudyCirclesPage.jsx'
 
 function App() {
   return (
@@ -19,6 +20,7 @@ function App() {
         <Route path="/reading-list" element={<ReadingListPage />} />
         <Route path="/login" element={<LoginPage />} />
         <Route path="/register" element={<RegisterPage />} />
+        <Route path="/study-circles" element={<ProtectedRoute><StudyCirclesPage /></ProtectedRoute>} />
         <Route
   path="/book-space"
   element={
