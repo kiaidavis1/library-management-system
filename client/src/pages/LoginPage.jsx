@@ -22,6 +22,8 @@ function LoginPage() {
         formData,
       )
       localStorage.setItem('token', res.data.access_token)
+      localStorage.setItem('user', JSON.stringify(res.data.user))
+      localStorage.setItem('token', res.data.access_token)
       navigate('/')
     } catch (err) {
       const message = err.response?.data?.message
